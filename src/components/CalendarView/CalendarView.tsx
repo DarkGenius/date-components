@@ -3,7 +3,7 @@
 import React from 'react';
 
 import type {DateTime} from '@gravity-ui/date-utils';
-import {ChevronLeft, ChevronRight} from '@gravity-ui/icons';
+import {ArrowsRotateLeft, ChevronLeft, ChevronRight} from '@gravity-ui/icons';
 import {ArrowToggle, Button, useLang, useMobile} from '@gravity-ui/uikit';
 
 import {block} from '../../utils/cn';
@@ -40,10 +40,8 @@ export const CalendarView = React.forwardRef<CalendarInstance, CalendarViewProps
     ref,
 ) {
     const {state} = props;
-    const {calendarProps, modeButtonProps, nextButtonProps, previousButtonProps} = useCalendarProps(
-        props,
-        state,
-    );
+    const {calendarProps, modeButtonProps, nextButtonProps, previousButtonProps, todayButtonProps} =
+        useCalendarProps(props, state);
     const isMobile = useMobile();
 
     const buttonView = isMobile ? 'outlined' : 'flat';
@@ -79,6 +77,13 @@ export const CalendarView = React.forwardRef<CalendarInstance, CalendarViewProps
                     )}
                 </Button>
                 <div className={b('controls')}>
+                    {state.mode !== 'days' && (
+                        <Button {...todayButtonProps} view={buttonView} size={props.size}>
+                            <Button.Icon>
+                                <ArrowsRotateLeft />
+                            </Button.Icon>
+                        </Button>
+                    )}
                     <Button {...previousButtonProps} view={buttonView} size={props.size}>
                         <Button.Icon>
                             <ChevronLeft className={b('control-icon')} />

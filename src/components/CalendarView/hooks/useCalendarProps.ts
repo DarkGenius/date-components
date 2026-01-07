@@ -1,5 +1,6 @@
 import React from 'react';
 
+import {dateTime} from '@gravity-ui/date-utils';
 import {useFocusWithin, useLang} from '@gravity-ui/uikit';
 import type {ButtonButtonProps} from '@gravity-ui/uikit';
 
@@ -134,11 +135,25 @@ export function useCalendarProps(props: CalendarProps, state: CalendarState | Ra
         'aria-disabled': previousDisabled ? 'true' : undefined,
     };
 
+    const todayButtonProps: ButtonButtonProps = {
+        // Always set a tabIndex so that Safari allows focusing native buttons
+        tabIndex: 0,
+        disabled: state.disabled,
+        onClick: () => {
+            const today = dateTime({timeZone: state.timeZone});
+            state.selectDate(today, true);
+            state.setFocusedDate(today);
+        },
+        'aria-label': t('Today') as string,
+        'aria-disabled': state.disabled ? 'true' : undefined,
+    };
+
     return {
         calendarProps,
         modeButtonProps,
         nextButtonProps,
         previousButtonProps,
+        todayButtonProps,
     };
 }
 
